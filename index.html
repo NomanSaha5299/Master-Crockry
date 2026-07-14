@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Crockry | Wholesale Plastic Supplier</title>
+    <!-- Google Fonts for Premium Look -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- PREMIUM CSS STYLING --- */
+        :root {
+            --primary-orange: #FF6B35;
+            --dark-blue: #004E64;
+            --light-blue: #E8F1F5;
+            --bg-gradient: linear-gradient(135deg, #f9fbff 0%, #eef5fc 100%);
+            --card-glass: rgba(255, 255, 255, 0.85);
+            --text-dark: #2B2D42;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            z-index: 1000;
+            padding: 15px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark-blue);
+        }
+
+        .logo span {
+            color: var(--primary-orange);
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            margin-left: 25px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-orange);
+        }
+
+        /* Hero Section */
+        .owner-photo{
+    position: absolute;
+    top: 50%;
+    right: 40px;
+    transform: translateY(-50%);
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid white;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+        .hero {
+            padding: 100px 10% 80px 10%;
+            background: linear-gradient(45deg, rgba(0, 78, 100, 0.05) 0%, rgba(255, 107, 53, 0.05) 100%);
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: var(--dark-blue);
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .cta-btn {
+            background: linear-gradient(90deg, var(--primary-orange), #ff8855);
+            color: white;
+            padding: 12px 35px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4);
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.6);
+        }
+
+        /* Section Container */
+        .section {
+            padding: 70px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: var(--dark-blue);
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--primary-orange);
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* About & Info */
+        .about-box {
+            background: var(--card-glass);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            border: 1px solid rgba(255,255,255,0.6);
+            backdrop-filter: blur(5px);
+            text-align: center;
+        }
+
+        .about-box p {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #4a4a4a;
+            margin-bottom: 20px;
+        }
+
+        /* Features/Why Choose Us Grid */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .feat-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+            transition: 0.3s;
+            border-bottom: 4px solid transparent;
+        }
+
+        .feat-card:hover {
+            transform: translateY(-5px);
+            border-bottom: 4px solid var(--primary-orange);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        .feat-card i {
+            font-size: 40px;
+            color: var(--primary-orange);
+            margin-bottom: 15px;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--card-glass);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.04);
+            border: 1px solid rgba(255,255,255,0.7);
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: scale(1.03);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 220px;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #a0aec0;
+            font-size: 14px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .product-info h3 {
+            font-size: 18px;
+            color: var(--dark-blue);
+            margin-bottom: 10px;
+        }
+
+        .product-info p {
+            font-size: 14px;
+            color: #718096;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .contact-details {
+            background: var(--dark-blue);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+        }
+
+        .contact-details h3 {
+            font-size: 24px;
+            margin-bottom: 25px;
+            color: var(--primary-orange);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .contact-item i {
+            font-size: 20px;
+            margin-right: 15px;
+            color: var(--primary-orange);
+            width: 30px;
+        }
+
+        .map-box iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 300px;
+            border-radius: 20px;
+            border: none;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        /* WhatsApp Floating Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 15px rgba(0,0,0,0.2);
+            z-index: 100;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background-color: #20ba5a;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: #a0aec0;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            margin-top: 50px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header { padding: 15px 5%; flex-direction: column; gap: 10px; }
+            .hero h1 { font-size: 32px; }
+            .section { padding: 50px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/919421612499?text=Hello%20Master%20Crockry,%20I%20want%20to%20inquire%20about%20wholesale%20products." class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Header / Navbar -->
+    <header>
+        <div class="logo">Master <span>Crockry</span></div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#products">Products</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+   <section class="hero" id="home">
+    <div class="hero-content">
+        <div class="hero-text">
+            <h1>Quality Plastics, Unbeatable Wholesale Prices!</h1>
+            <p>Direct Factory Se Aapki Dukaan Tak – Best Household & Crockery Items.</p>
+
+            <a href="#products" class="cta-btn">View Our Catalog</a>
+        </div>
+
+        <div class="hero-image">
+            <img src="owner.jpg.png" alt="Owner Photo" class="owner-photo">
+        </div>
+    </div>
+</section>
+    <!-- About Section -->
+    <section class="section" id="about">
+        <h2 class="section-title">About Master Crockry</h2>
+        <div class="about-box">
+            <p>Welcome to <strong>Master Crockry (Haji Mastan Traders)</strong>, owned by <strong>Sajid Shah</strong>. We are prominent wholesale suppliers of premium plastic household products, kitchenware, and fine crockery in Jalgaon, Maharashtra.</p>
+            <p>We source our inventory directly from top manufacturing powerhouses like <strong>MP Factory, JP Industry</strong>, and directly import bulk supplies from the major manufacturing hubs of <strong>Mumbai, Ahmedabad, and Surat</strong>. By eliminating middlemen, we guarantee the lowest and most competitive factory rates for retailers.</p>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="section">
+        <h2 class="section-title">Why Partner With Us?</h2>
+        <div class="grid-3">
+            <div class="feat-card">
+                <i class="fas fa-industry"></i>
+                <h3>Direct Factory Supply</h3>
+                <p>Authentic products straight from MP Factory, JP Industry, and major trade cities.</p>
+            </div>
+            <div class="feat-card">
+                <i class="fas fa-tags"></i>
+                <h3>Wholesale Pricing</h3>
+                <p>Unmatched bulk prices designed to maximize retail margins for your business.</p>
+            </div>
+            <div class="feat-card">
+                <i class="fas fa-truck"></i>
+                <h3>Fast Transport</h3>
+                <p>Seamless and quick logistics facility available across Maharashtra and neighboring regions.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="section" id="products">
+        <h2 class="section-title">Our Premium Product Range</h2>
+        <div class="products-grid">
+            
+            <!-- Product 1 -->
+            <div class="product-card">
+                <!-- Replace 'item1.jpg' with your actual image file name later -->
+                <img src="Bucket.jpeg" alt="Buckets & Mugs" class="product-img" onerror="this.src='https://via.placeholder.com/300x220?text=Plastic+Buckets+%26+Mugs'">
+                <div class="product-info">
+                    <h3>Premium Buckets & Mugs</h3>
+                    <p>Durable, high-strength everyday household plastics.</p>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+                <img src="Tiffin.PNG" alt="Tiffins & Containers" class="product-
+                " onerror="this.src='https://via.placeholder.com/300x220?text=Tiffin+%26+Containers'">
+                <div class="product-info">
+                    <h3>Tiffins & Airtight Containers</h3>
+                    <p>Food-grade plastic storage solutions for modern kitchens.</p>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card">
+                <img src="Capture.PNG" alt="Crockery Cups" class="product-img" onerror="this.src='https://via.placeholder.com/300x220?text=China+%26+Glass+Cups'">
+                <div class="product-info">
+                    <h3>China & Glass Cups</h3>
+                    <p>Elegant design premium cups and exquisite glassware collection.</p>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card">
+                <img src="rag.jpeg" alt="Kitchen Utilities" class="product-img" onerror="this.src='https://via.placeholder.com/300x220?text=Kitchen+Utilities'">
+                <div class="product-info">
+                    <h3>Kitchen Utilities & Knives</h3>
+                    <p>High-quality knives, dish drainers, and organizational rags.</p>
+                </div>
+            </div>
+
+            <!-- Product 5 -->
+            <div class="product-card">
+                <img src="WhatsApp Image 2026-07-11 at 12.57.36 PM.jpeg" alt=" Jugs" class="product-img" onerror="this.src='https://via.placeholder.com/300x220?text=Pots%2C+Jugs+%26+Combs'">
+                <div class="product-info">
+                    <h3>, Jugs & Combs</h3>
+                    <p>Beautiful , designer jugs, and hair combs (kanga).</p>
+                </div>
+            </div>
+
+            <!-- Product 6 -->
+            <div class="product-card">
+                <img src="Bottel.PNG" alt="Bottles " class="product-img" onerror="this.src='https://via.placeholder.com/300x220?text=Bottles+%26+Plastic+Cups'">
+                <div class="product-info">
+                    <h3>Water Bottles </h3>
+                    <p>Sturdy, long-lasting travel bottles and reusable plastic cups.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact & Map Section -->
+    <section class="section" id="contact">
+        <h2 class="section-title">Contact Us For Orders</h2>
+        <div class="contact-container">
+            <div class="contact-details">
+                <h3>Get In Touch</h3>
+                <div class="contact-item">
+                    <i class="fas fa-user"></i>
+                    <span>Sajid Shah (Owner)</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>+91 9421612499</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>sshatraderssajidshah@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Shop No. 15, Salar Nagar, Jalgaon, Maharashtra</span>
+                </div>
+            </div>
+            <div class="map-box">
+                <!-- Embedded Google Map for Jalgaon location clarity -->
+                <iframe src="https://maps.google.com/maps?q=Salar%20Nagar,%20Jalgaon&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Master Crockry (Haji Mastan Traders). All Rights Reserved. Crafted for Retailers Growth.</p>
+    </footer>
+
+</body>
+</html>
