@@ -1,80 +1,86 @@
-let generatedCaptcha = "";
+document.addEventListener("DOMContentLoaded", () => {
+    // --- 1. SELECTIONS USING EXACT INPUT TYPES ---
+    // Sabse pehla text input 'Name' hoga aur tel/number input 'Phone' hoga
+    const nameInput = document.querySelector('input[type="text"]'); 
+    const phoneInput = document.querySelector('input[type="tel"]') || document.querySelector('input[type="number"]') || document.querySelectorAll('form input')[1];
+    
+    const captchaText = document.querySelector(".captcha-code") || document.getElementById("captcha-code") || document.querySelector('form div span');
+    const refreshBtn = document.querySelector(".refresh-btn") || document.getElementById("refresh-btn") || document.querySelector('form button, form a');
+    const captchaInput = document.querySelector(".captcha-input") || document.querySelector('input[placeholder*="Captcha"]');
+    
+    const form = document.querySelector("form");
 
-// 1. Random Captcha Generator Function
-function generateCaptcha() {
-    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // Removed confusing chars like I, O, 0, 1
-    generatedCaptcha = "";
-    for (let i = 0; i < 6; i++) {
-        generatedCaptcha += chars[Math.floor(Math.random() * chars.length)];
-    }
-    
-    const captchaTextElem = document.getElementById("captchaText");
-    const captchaInputElem = document.getElementById("captchaInput");
-    
-    if (captchaTextElem) {
-        captchaTextElem.innerText = generatedCaptcha;
-    }
-    if (captchaInputElem) {
-        captchaInputElem.value = ""; // Clear old input
-    }
-}
+    // --- 2. REAL-TIME INPUT RESTRICTIONS ---
 
-// Automatically generate captcha when page loads
-document.addEventListener("DOMContentLoaded", function() {
-    generateCaptcha();
-    
-    const form = document.getElementById("contactForm");
+    // Name Field: Numbers aur special characters ko type hi nahi karne dega
+    if (nameInput) {
+        nameInput.addEventListener("input", (e) => {
+            // Sirf a-z, A-Z aur spaces allowed hain
+            let validText = e.target.value.replace(/[^a-zA-Z\s]/g, "");
+            if (e.target.value !== validText) {
+                e.target.value = validText;
+            }
+        });
+    }
+
+    // Phone Field: 10 digit limit + strictly numbers only
+    if (phoneInput) {
+        // HTML level par hi limit laga dete hain taaki phone browsers par aage type na ho
+        phoneInput.setAttribute("maxlength", "10");
+        phoneInput.setAttribute("inputmode", "numeric"); // Mobile keyboard par sirf numbers dikhayega
+
+        phoneInput.addEventListener("input", (e) => {
+            // Sirf numbers rakhega baki sab urra dega
+            let digits = e.target.value.replace(/\D/g, "");
+            
+            // Agar 10 se bada ho jaye toh strict cut laga dega
+            if (digits.length > 10) {
+                digits = digits.slice(0, 10);
+            }
+            
+            e.target.value = digits;
+        });
+    }
+
+    // --- 3. CAPTCHA DYNAMIC FUNCTION ---
+    function generateCaptcha() {
+        const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+        let result = "";
+        for (let i = 0; i < 6; i++) {
+            result += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return result;
+    }
+
+    if (refreshBtn && captchaText) {
+        refreshBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            captchaText.textContent = generateCaptcha();
+            if (captchaInput) captchaInput.value = "";
+        });
+    }
+
+    // --- 4. FINAL FORM CHECK ON SUBMIT ---
     if (form) {
-        form.addEventListener("submit", function(e) {
-            e.preventDefault(); // Stop page reload
-
-            // Reset error messages
-            document.getElementById("nameError").innerText = "";
-            document.getElementById("phoneError").innerText = "";
-            document.getElementById("emailError").innerText = "";
-            document.getElementById("successMsg").innerText = "";
-
-            // Get input values
-            const name = document.getElementById("name").value.trim();
-            const phone = document.getElementById("phone").value.trim();
-            const email = document.getElementById("email").value.trim();
-            const userInputCaptcha = document.getElementById("captchaInput").value.trim();
-
-            let isValid = true;
-
-            // Name validation
-            if (name.length < 3) {
-                document.getElementById("nameError").innerText = "❌ Name must be at least 3 characters long.";
-                isValid = false;
+        form.addEventListener("submit", (e) => {
+            // Phone validation check (10 numbers hone hi chahiye)
+            if (phoneInput && phoneInput.value.length !== 10) {
+                e.preventDefault(); // Stop form submission
+                alert("❌ Please enter a valid 10-digit mobile number!");
+                return;
             }
 
-            // Phone validation (Must be exactly 10 digits)
-            const phoneRegex = /^[0-9]{10}$/;
-            if (!phoneRegex.test(phone)) {
-                document.getElementById("phoneError").innerText = "❌ Please enter a valid 10-digit phone number.";
-                isValid = false;
-            }
+            // Captcha verification check
+            const enteredCaptcha = captchaInput ? captchaInput.value.trim() : "";
+            const actualCaptcha = captchaText ? captchaText.textContent.trim() : "";
 
-            // Email validation
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            if (!emailRegex.test(email)) {
-                document.getElementById("emailError").innerText = "❌ Please enter a valid email address.";
-                isValid = false;
+            if (enteredCaptcha.toLowerCase() !== actualCaptcha.toLowerCase()) {
+                e.preventDefault(); // Stop form submission
+                alert("❌ Incorrect Captcha Code. Please try again!");
+                return;
             }
-
-            // Captcha validation (Case Sensitive)
-            if (userInputCaptcha !== generatedCaptcha) {
-                alert("❌ Invalid Captcha! Please try again.");
-                generateCaptcha(); // Reload captcha on wrong attempt
-                isValid = false;
-            }
-
-            // If everything is perfectly valid
-            if (isValid) {
-                document.getElementById("successMsg").innerText = "🎉 Inquiry Sent Successfully!";
-                form.reset(); // Reset form fields
-                generateCaptcha(); // Generate new captcha for next time
-            }
+            
+            alert("🎉 Inquiry Sent Successfully!");
         });
     }
 });
