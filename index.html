@@ -72,17 +72,18 @@
 
         /* Hero Section */
         .owner-photo{
-    position: absolute;
-    top: 50%;
-    right: 40px;
-    transform: translateY(-50%);
-    width: 180px;
-    height: 180px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 5px solid white;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
-}
+            position: absolute;
+            top: 50%;
+            right: 40px;
+            transform: translateY(-50%);
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+        
         .hero {
             padding: 100px 10% 80px 10%;
             background: linear-gradient(45deg, rgba(0, 78, 100, 0.05) 0%, rgba(255, 107, 53, 0.05) 100%);
@@ -237,47 +238,124 @@
             color: #718096;
         }
 
-        /* Contact Section */
-        .contact-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 40px;
+        /* NEW FRESH CONTACT FORM STYLING */
+        .contact-section {
+            padding: 70px 10%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
 
-        .contact-details {
-            background: var(--dark-blue);
-            color: white;
+        .form-container {
+            background: var(--card-glass);
+            max-width: 600px;
+            width: 100%;
             padding: 40px;
             border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(5px);
+            box-sizing: border-box;
         }
 
-        .contact-details h3 {
-            font-size: 24px;
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .contact-form input, 
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .contact-form input:focus, 
+        .contact-form textarea:focus {
+            border-color: var(--primary-orange);
+            box-shadow: 0 0 5px rgba(255, 107, 53, 0.2);
+        }
+
+        /* Captcha Layout Fix */
+        .captcha-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
             margin-bottom: 25px;
-            color: var(--primary-orange);
         }
 
-        .contact-item {
+        .captcha-box {
             display: flex;
             align-items: center;
-            margin-bottom: 20px;
-            font-size: 16px;
+            gap: 15px;
         }
 
-        .contact-item i {
-            font-size: 20px;
-            margin-right: 15px;
-            color: var(--primary-orange);
-            width: 30px;
+        #captchaText {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            background: #eef2f5;
+            padding: 10px 25px;
+            border-radius: 8px;
+            user-select: none;
+            font-family: 'Courier New', Courier, monospace;
+            color: #333;
         }
 
-        .map-box iframe {
-            width: 100%;
-            height: 100%;
-            min-height: 300px;
-            border-radius: 20px;
+        #refreshCaptchaBtn {
+            background: var(--primary-orange);
+            color: white;
             border: none;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            padding: 10px 15px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        #refreshCaptchaBtn:hover {
+            background: #e85b25;
+        }
+
+        /* Premium Button */
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--dark-blue);
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #003545;
+            letter-spacing: 0.5px;
+        }
+
+        .error-text {
+            color: #dc3545;
+            font-size: 13px;
+            display: block;
+            margin-top: 5px;
+            text-align: left;
+        }
+
+        .success-msg {
+            color: #28a745;
+            font-size: 16px;
+            text-align: center;
+            margin-top: 15px;
+            font-weight: bold;
         }
 
         /* WhatsApp Floating Button */
@@ -321,6 +399,7 @@
             header { padding: 15px 5%; flex-direction: column; gap: 10px; }
             .hero h1 { font-size: 32px; }
             .section { padding: 50px 5%; }
+            .contact-section { padding: 50px 5%; }
         }
     </style>
 </head>
@@ -343,20 +422,19 @@
     </header>
 
     <!-- Hero Section -->
-   <section class="hero" id="home">
-    <div class="hero-content">
-        <div class="hero-text">
-            <h1>Quality Plastics, Unbeatable Wholesale Prices!</h1>
-            <p>Direct Factory Se Aapki Dukaan Tak – Best Household & Crockery Items.</p>
-
-            <a href="#products" class="cta-btn">View Our Catalog</a>
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Quality Plastics, Unbeatable Wholesale Prices!</h1>
+                <p>Direct Factory Se Aapki Dukaan Tak – Best Household & Crockery Items.</p>
+                <a href="#products" class="cta-btn">View Our Catalog</a>
+            </div>
+            <div class="hero-image">
+                <img src="owner.jpg.png" alt="Owner Photo" class="owner-photo">
+            </div>
         </div>
+    </section>
 
-        <div class="hero-image">
-            <img src="owner.jpg.png" alt="Owner Photo" class="owner-photo">
-        </div>
-    </div>
-</section>
     <!-- About Section -->
     <section class="section" id="about">
         <h2 class="section-title">About Master Crockry</h2>
@@ -395,7 +473,6 @@
             
             <!-- Product 1 -->
             <div class="product-card">
-                <!-- Replace 'item1.jpg' with your actual image file name later -->
                 <img src="Bucket.jpeg" alt="Buckets & Mugs" class="product-img" onerror="this.src='https://via.placeholder.com/300x220?text=Plastic+Buckets+%26+Mugs'">
                 <div class="product-info">
                     <h3>Premium Buckets & Mugs</h3>
@@ -405,8 +482,7 @@
 
             <!-- Product 2 -->
             <div class="product-card">
-                <img src="Tiffin.PNG" alt="Tiffins & Containers" class="product-
-                " onerror="this.src='https://via.placeholder.com/300x220?text=Tiffin+%26+Containers'">
+                <img src="Tiffin.PNG" alt="Tiffins & Containers" class="product-img" onerror="this.src='https://via.placeholder.com/300x220?text=Tiffin+%26+Containers'">
                 <div class="product-info">
                     <h3>Tiffins & Airtight Containers</h3>
                     <p>Food-grade plastic storage solutions for modern kitchens.</p>
@@ -433,18 +509,18 @@
 
             <!-- Product 5 -->
             <div class="product-card">
-                <img src="WhatsApp Image 2026-07-11 at 12.57.36 PM.jpeg" alt=" Jugs" class="product-img" onerror="this.src='https://via.placeholder.com/300x220?text=Pots%2C+Jugs+%26+Combs'">
+                <img src="WhatsApp Image 2026-07-11 at 12.57.36 PM.jpeg" alt="Jugs" class="product-img" onerror="this.src='https://via.placeholder.com/300x220?text=Pots%2C+Jugs+%26+Combs'">
                 <div class="product-info">
-                    <h3>, Jugs & Combs</h3>
-                    <p>Beautiful , designer jugs, and hair combs (kanga).</p>
+                    <h3>Pots, Jugs & Combs</h3>
+                    <p>Beautiful pots, designer jugs, and hair combs (kanga).</p>
                 </div>
             </div>
 
             <!-- Product 6 -->
             <div class="product-card">
-                <img src="Bottel.PNG" alt="Bottles " class="product-img" onerror="this.src='https://via.placeholder.com/300x220?text=Bottles+%26+Plastic+Cups'">
+                <img src="Bottel.PNG" alt="Bottles" class="product-img" onerror="this.src='https://via.placeholder.com/300x220?text=Bottles+%26+Plastic+Cups'">
                 <div class="product-info">
-                    <h3>Water Bottles </h3>
+                    <h3>Water Bottles</h3>
                     <p>Sturdy, long-lasting travel bottles and reusable plastic cups.</p>
                 </div>
             </div>
@@ -452,33 +528,43 @@
         </div>
     </section>
 
-    <!-- Contact & Map Section -->
-    <section class="section" id="contact">
-        <h2 class="section-title">Contact Us For Orders</h2>
-        <div class="contact-container">
-            <div class="contact-details">
-                <h3>Get In Touch</h3>
-                <div class="contact-item">
-                    <i class="fas fa-user"></i>
-                    <span>Sajid Shah (Owner)</span>
+    <!-- Contact Section with JS Captcha -->
+    <section class="contact-section" id="contact">
+        <div class="form-container">
+            <h2 class="section-title">Send Inquiry</h2>
+            <form id="contactForm" class="contact-form">
+                
+                <div class="input-group">
+                    <input type="text" id="name" placeholder="Your Name" required>
+                    <span class="error-text" id="nameError"></span>
                 </div>
-                <div class="contact-item">
-                    <i class="fas fa-phone-alt"></i>
-                    <span>+91 9421612499</span>
+
+                <div class="input-group">
+                    <input type="tel" id="phone" placeholder="Phone Number (10 Digits)" required>
+                    <span class="error-text" id="phoneError"></span>
                 </div>
-                <div class="contact-item">
-                    <i class="fas fa-envelope"></i>
-                    <span>sshatraderssajidshah@gmail.com</span>
+
+                <div class="input-group">
+                    <input type="email" id="email" placeholder="Email Address" required>
+                    <span class="error-text" id="emailError"></span>
                 </div>
-                <div class="contact-item">
-                    <i class="fas fa-map-marker-alt"></i>
-                    <span>Shop No. 15, Salar Nagar, Jalgaon, Maharashtra</span>
+
+                <div class="input-group">
+                    <textarea id="message" rows="4" placeholder="Write your message..." required></textarea>
                 </div>
-            </div>
-            <div class="map-box">
-                <!-- Embedded Google Map for Jalgaon location clarity -->
-                <iframe src="https://maps.google.com/maps?q=Salar%20Nagar,%20Jalgaon&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>
-            </div>
+
+                <!-- Captcha Area -->
+                <div class="captcha-wrapper">
+                    <div class="captcha-box">
+                        <span id="captchaText">XXXXXX</span>
+                        <button type="button" id="refreshCaptchaBtn" onclick="generateCaptcha()">↻</button>
+                    </div>
+                    <input type="text" id="captchaInput" placeholder="Enter Captcha Code" required>
+                </div>
+
+                <button type="submit" class="submit-btn">Send Inquiry</button>
+            </form>
+            <p id="successMsg" class="success-msg"></p>
         </div>
     </section>
 
@@ -487,5 +573,78 @@
         <p>&copy; 2026 Master Crockry (Haji Mastan Traders). All Rights Reserved. Crafted for Retailers Growth.</p>
     </footer>
 
+    <!-- Captcha & Validation JavaScript Logic -->
+    <script>
+        let generatedCaptcha = "";
+
+        // 1. Random Captcha Generator Function
+        function generateCaptcha() {
+            const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // Removed confusing characters
+            generatedCaptcha = "";
+            for (let i = 0; i < 6; i++) {
+                generatedCaptcha += chars[Math.floor(Math.random() * chars.length)];
+            }
+            document.getElementById("captchaText").innerText = generatedCaptcha;
+            document.getElementById("captchaInput").value = ""; // Clear old input
+        }
+
+        // Automatically generate captcha when page loads
+        window.onload = function() {
+            generateCaptcha();
+        };
+
+        // 2. Form Submission & Validation Logic
+        document.getElementById("contactForm").addEventListener("submit", function(e) {
+            e.preventDefault(); // Stop page reload
+
+            // Reset error messages
+            document.getElementById("nameError").innerText = "";
+            document.getElementById("phoneError").innerText = "";
+            document.getElementById("emailError").innerText = "";
+            document.getElementById("successMsg").innerText = "";
+
+            // Get input values
+            const name = document.getElementById("name").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const userInputCaptcha = document.getElementById("captchaInput").value.trim();
+
+            let isValid = true;
+
+            // Name validation
+            if (name.length < 3) {
+                document.getElementById("nameError").innerText = "Name must be at least 3 characters long.";
+                isValid = false;
+            }
+
+            // Phone validation (Must be exactly 10 digits)
+            const phoneRegex = /^[0-9]{10}$/;
+            if (!phoneRegex.test(phone)) {
+                document.getElementById("phoneError").innerText = "Please enter a valid 10-digit phone number.";
+                isValid = false;
+            }
+
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                document.getElementById("emailError").innerText = "Please enter a valid email address.";
+                isValid = false;
+            }
+
+            // Captcha validation (Case Sensitive)
+            if (userInputCaptcha !== generatedCaptcha) {
+                alert("❌ Invalid Captcha! Please try again.");
+                generateCaptcha(); // Reload captcha on wrong attempt
+                isValid = false;
+            }
+
+            // If everything is perfectly valid
+            if (isValid) {
+                document.getElementById("successMsg").innerText = "🎉 Inquiry Sent Successfully!";
+                this.reset(); // Reset form fields
+                generateCaptcha(); // Generate new captcha for next time
+            }
+        });
+    </script>
 </body>
 </html>
